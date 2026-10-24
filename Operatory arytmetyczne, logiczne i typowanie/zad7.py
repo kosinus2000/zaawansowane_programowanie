@@ -23,20 +23,26 @@ class Brewery:
    
    def __str__(self) -> str:
       return f'''
-            Id: {self.id}
-            Nazwa:  {self.name}
-            Rodzaj browaru: {self.brewery_type}
-            
-            '''
+      Id: {self.id}
+      Nazwa:  {self.name}
+      Rodzaj browaru: {self.brewery_type}
+      Miasto: {self.city}
+      Adres: {self.address_1}, {self.state_province}
+      Kod pocztowy: {self.postal_code}
+      Kraj: {self.country}
+      Telefon: {self.phone}
+      Strona internetowa: {self.website_url}
+      Ulica: {self.street}
+      '''
 
    
-response = requests.get(API_URL, params={"per_page": 5})
-print(response.status_code)
+response = requests.get(API_URL, params={"per_page": 20})
 data = response.json()
-print(type(data))
 lista =[]
 for item in data:
    lista.append(Brewery(**item))
    
-print(lista[1])
+for ele in lista:
+   print(ele)
+   print("------------------------------------------------------------------------------------------------------------------------------")
    
