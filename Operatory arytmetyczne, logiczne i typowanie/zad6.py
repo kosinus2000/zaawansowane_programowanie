@@ -4,4 +4,5 @@ def polacz(lista1, lista2):
     wynik = list(wynik)
     return wynik
 
-print(polacz([1,2,5],[2,3,4]))
+
+print(polacz([1, 2, 5], [2, 3, 4]))

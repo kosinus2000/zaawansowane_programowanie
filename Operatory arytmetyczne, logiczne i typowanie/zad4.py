@@ -3,6 +3,6 @@ def funkcja(liczba1: int, liczba2: int, liczba3: int) -> bool:
         return True
     else:
         return False
-    
-    
-print(funkcja(3,4,2))
+
+
+print(funkcja(3, 4, 2))

@@ -1,7 +1,7 @@
-def hello(name: str, surname: str)-> str:
+def hello(name: str, surname: str) -> str:
     return f'Czesc {name} {surname}'
 
-hi = hello('Hubert','Kosiorowski')
+
+hi = hello('Hubert', 'Kosiorowski')
 
 print(hi)
-    
