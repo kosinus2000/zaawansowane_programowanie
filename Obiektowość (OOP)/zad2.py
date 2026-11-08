@@ -14,13 +14,14 @@ class Library:
         Miasto: {self.city}
         Ulica: {self.street}
         Kod pocztowy: {self.zip_code}
-        Godziny otwarcia: {self.open_hours} 
+        Godziny otwarcia: {self.open_hours}
         Telefon: {self.phone}
         """
 
 
 class Employee:
-    def __init__(self, first_name, last_name, hire_date, birth_date, city, street, zip_code, phone):
+    def __init__(self, first_name, last_name, hire_date, birth_date,
+                 city, street, zip_code, phone):
         self.first_name = first_name
         self.last_name = last_name
         self.hire_date = hire_date
@@ -44,7 +45,8 @@ class Employee:
 
 
 class Book:
-    def __init__(self, library, publication_date, author_name, author_surname, number_of_pages):
+    def __init__(self, library, publication_date, author_name,
+                 author_surname, number_of_pages):
         self.library = library
         self.publication_date = publication_date
         self.author_name = author_name
