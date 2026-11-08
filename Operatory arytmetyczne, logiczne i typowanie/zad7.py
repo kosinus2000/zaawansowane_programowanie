@@ -46,4 +46,3 @@ for item in data:
 for ele in lista:
     print(ele)
     print("-" * 126)
-
