@@ -1,8 +1,10 @@
 import csv
 from pathlib import Path
-
-from fastapi import APIRouter
-
+from database import SessionLocal
+from sqlalchemy.orm import Session
+from sqlalchemy import select
+from fastapi import APIRouter, Depends
+import models
 router = APIRouter()
 
 PATH = Path(__file__).parent.parent / 'data'
@@ -34,16 +36,19 @@ class Tags:
         self.tag = tag
         self.timestamp = timestamp
 
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
 @router.get("/get_movies")
-def get_movies():
-    movies = []
-    with open(PATH / "movies.csv", encoding="utf-8", newline='') as f:
-        reader = csv.DictReader(f)
-        
-        for row in reader:
-            movie = Movie(movie_id=int(row['movieId']), title=row['title'], genres=row['genres'])
-            movies.append(movie.__dict__)
+def get_movies(db: Session = Depends(get_db)):
+    movies = db.scalars(select(models.Movies)).all()
     return movies
+
 
 @router.get("/get_links")
 def get_links():
