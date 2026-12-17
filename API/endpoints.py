@@ -3,8 +3,9 @@ from pathlib import Path
 from database import SessionLocal
 from sqlalchemy.orm import Session
 from sqlalchemy import select
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 import models
+
 router = APIRouter()
 
 PATH = Path(__file__).parent.parent / 'data'
@@ -48,6 +49,15 @@ def get_db():
 def get_movies(db: Session = Depends(get_db)):
     movies = db.scalars(select(models.Movies)).all()
     return movies
+
+@router.get('/movies/{movie_id}')
+def get_movie_id(movie_id: int, db: Session = Depends(get_db))
+    movie = db.get(models.Movies, movie_id)
+    if movie is None:
+        raise HTTPException(status_code=404, detail="Not found")
+    return movie
+
+
 
 
 
