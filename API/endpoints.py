@@ -50,47 +50,22 @@ def get_movies(db: Session = Depends(get_db)):
     return movies
 
 
+
 @router.get("/get_links")
-def get_links():
-    links = []
-    with open(PATH / 'links.csv', encoding= 'utf-8', newline='') as f:
-        reader = csv.DictReader(f)
-
-        for row in reader:
-            link = Link(movie_id=int(row['movieId']),
-                        imdbId=int(row['imdbId']),
-                        tmdbId=int(row['tmdbId']))
-            links.append(link.__dict__)
-
+def get_links(db: Session = Depends(get_db)):
+    links = db.scalars(select(models.Links)).all()
     return links
 
 
-@router.get("/get_ratings")
-def get_ratings():
-    ratings = []
-    with open(PATH / 'ratings.csv', encoding='utf-8', newline='') as f:
-        reader = csv.DictReader(f)
 
-        for row in reader:
-            rating = Ratings(userId=int(row['userId']),
-                           movieId=int(row['movieId']),
-                           rating=float(row['rating']),
-                           timestamp=int(row['timestamp']))
-            ratings.append(rating.__dict__)
+@router.get("/get_ratings")
+def get_ratings(db: Session = Depends(get_db)):
+    ratings = db.scalars(select(models.Ratings)).all()
 
     return ratings
 
 
 @router.get('/get_tags')
-def get_tags():
-    tags = []
-    with open(PATH / 'tags.csv', encoding='utf-8', newline='') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            tag = Tags(userId=int(row['userId']),
-                       movieId=int(row['movieId']),
-                       tag=row['tag'],
-                       timestamp=int(row['timestamp']))
-            tags.append(tag.__dict__)
-
+def get_tags(db: Session = Depends(get_db)):
+    tags = db.scalars(select(models.Tags)).all()
     return tags
