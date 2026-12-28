@@ -1,11 +1,11 @@
 import datetime
 import csv
-
+import os
 
 FILE = 'queue.csv'
 
 def next_id() -> int:
-    with open (FILE, newline='', encoding='utf-8') as f:
+    with open (FILE, 'r', newline='', encoding='utf-8') as f:
         wiersze = list(csv.DictReader(f))
 
         if not wiersze:
@@ -18,7 +18,15 @@ def next_id() -> int:
 
 
 def producer():
-    
-    with open(FILE, "a", newline='', encoding='utf-8') as f:
-        writerr = csv.writer(f)
-        writerr.writerow([next_id(), 'pending', datetime.datetime.now()])
+    if not os.path.exists(FILE):
+        with open(FILE, "w", newline='', encoding='utf-8') as f:
+            csv.writer(f).writerow(["id", "status", "created_at"])
+
+
+    nowe_id = next_id()
+    with open(FILE, 'a', newline='', encoding='utf-8') as f:
+        csv.writer(f).writerow([nowe_id, 'pending', datetime.datetime.now()])
+
+
+if __name__ == "__main__":
+    producer()
