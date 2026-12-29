@@ -35,14 +35,23 @@ def ustaw_status(id_pracy: int, nowy_status: str) -> None:
 
     zapisz_prace(lista_prac)
 
-def customer():
-    while True:
-        lista_połaczen = wczytaj_prace()
 
-        for polaczenie in lista_połaczen:
-            if polaczenie['status'] == 'pending':
-                polaczenie['status'] = 'in_progress'
-                
-                break
-            else:
-                
+def consumer():
+    while True:
+        lista_polaczen = wczytaj_prace()
+
+        polaczenie = znajdz_nowa(lista_polaczen=lista_polaczen)
+        while polaczenie is None:
+            time.sleep(5)
+            lista_polaczen = wczytaj_prace()
+            polaczenie = znajdz_nowa(lista_polaczen=lista_polaczen)
+
+        id_pracy = int(polaczenie['id'])
+        ustaw_status(id_pracy, 'in_progress')
+        time.sleep(30)
+        ustaw_status(id_pracy, 'done')
+
+
+
+if __name__ == '__main__':
+    consumer()
